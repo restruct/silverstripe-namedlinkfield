@@ -1,9 +1,19 @@
 <div class="fieldgroup LinkFormField">
+<%-- A stored link of a type this field no longer allows: read-only, with a notice (#70) --%>
+<% if $KeptLinkType %>
+    <p class="alert alert-warning namedlink-kept-notice">$KeptLinkNotice</p>
+    <div class="namedlink-row namedlink-kept">
+        <% loop $KeptLinkFields %>
+            <div class="fieldgroupField">$SmallFieldHolder</div>
+        <% end_loop %>
+    </div>
+<% else %>
     <div class="namedlink-row">
         <div class="fieldgroupField LinkFormFieldTitle">
             $fieldTitle.SmallFieldHolder()
         </div>
-        <div class="fieldgroupField LinkFormFieldLinkmode">
+        <%-- Hidden, not removed, with a single allowed type: the entwine reads its value --%>
+        <div class="fieldgroupField LinkFormFieldLinkmode<% if $HideLinkmode %> d-none<% end_if %>">
             $fieldLinkmode.SmallFieldHolder()
         </div>
     </div>
@@ -29,4 +39,5 @@
             <label class="right">(&uarr; Enter Shortcode)</label>
         </div>
     </div>
+<% end_if %>
 </div>

@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `NamedLinkFormField::setAllowedLinkTypes(array $types)` and the config default
+  `allowed_link_types` limit the link types a field offers, using the existing type keys (`Page`,
+  `URL`, `File`, `Email`, `Shortcode`) (#70). The dropdown lists only those; with a single type it
+  is hidden. A submitted type that is not allowed fails validation. A stored link of a type that
+  is no longer allowed is shown read-only with a notice and left unchanged on save, so nothing is
+  lost silently. Works in the page editor (server-rendered field) and in React forms
+  (`client/src/js/components/NamedLinkFormField.js`, rebuilt into `client/dist`).
+
 ## 3.0.5 (2026-11-02)
 
 ### Fixed

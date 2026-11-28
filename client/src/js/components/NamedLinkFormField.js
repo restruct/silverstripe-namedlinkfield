@@ -89,9 +89,19 @@ const NamedLinkFormField = (props) => {
     }
     pageIDField.props.onChange = handlePageIDupdate;
 
+    // Limited link types (#70), from NamedLinkFormField::getSchemaDataDefaults():
+    // with a single allowed type the type dropdown is hidden (kept in the DOM, its value still counts);
+    // a stored type that is no longer allowed comes with a notice (its inputs arrive read-only).
+    const schemaData = props.data || {};
+    const hideLinkmode = schemaData.hideLinkmode === true;
+    const keptLinkNotice = schemaData.keptLinkNotice || null;
+
 
     return (
         <div class={props.extraClass}>
+            {keptLinkNotice && (
+                <p className="alert alert-warning namedlink-kept-notice">{keptLinkNotice}</p>
+            )}
             <div class="namedlink-row">
                 <div className="fieldgroupField LinkFormFieldTitle">
                     {/*<div className="form__fieldgroup-item field field--small text">*/}
@@ -102,7 +112,7 @@ const NamedLinkFormField = (props) => {
                     {/*</div>*/}
                     {titleField}
                 </div>
-                <div class="fieldgroupField LinkFormFieldLinkmode" onChange={(e) => updateLinkmodeVal(e.target.value)}>
+                <div class={`fieldgroupField LinkFormFieldLinkmode${hideLinkmode ? ' d-none' : ''}`} onChange={(e) => updateLinkmodeVal(e.target.value)}>
                     {/*<div class="form__fieldgroup-item field field--small text">*/}
                     {/*    <Label for={linkmodeField.props.id}>{linkmodeField.props.title}</Label>*/}
                     {/*    <Input type="select" id={linkmodeField.props.id} name={linkmodeField.props.name} value={linkmodeField.props.value}*/}
