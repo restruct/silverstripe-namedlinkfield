@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## 3.1.0 (2026-11-28)
+
 ### Added
 
 - `NamedLinkFormField::setAllowedLinkTypes(array $types)` and the config default
