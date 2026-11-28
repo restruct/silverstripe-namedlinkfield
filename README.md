@@ -83,6 +83,35 @@ called 'PrimaryButtonTitle' appears twice"
 ([#53](https://github.com/restruct/silverstripe-namedlinkfield/issues/53)). On those versions,
 call `$fields->removeByName('PrimaryButton')` before adding your own.
 
+### Limit the link types
+
+Some links only make sense as one or two types, for example a canonical URL (a page or an external
+URL, never a file or an e-mail address). Pass the type keys the field may offer:
+
+```php
+NamedLinkFormField::create('Canonical', 'Canonical URL')
+    ->setAllowedLinkTypes(['Page', 'URL']);
+```
+
+The keys are `Page`, `URL`, `File`, `Email` and `Shortcode` (also `NamedLinkFormField::LINK_TYPES`);
+the dropdown lists them in that order whatever order you pass. Unknown keys and an empty list throw
+an `InvalidArgumentException`. To set a default for every field, use config (empty, the default,
+means all types):
+
+```yaml
+Restruct\SilverStripe\Forms\NamedLinkFormField:
+  allowed_link_types:
+    - Page
+    - URL
+```
+
+- **One type:** the type dropdown is hidden, and an empty link already is of that type.
+- **Validation:** a submitted type that is not allowed is rejected on save; the dropdown alone is
+  not trusted.
+- **Stored links of a type no longer allowed** are not lost or changed: the field shows them
+  read-only, with a notice, and saving the form leaves them as they are. To change such a link,
+  allow its type again or change it in code.
+
 ### Output it in a template
 
 ```html
