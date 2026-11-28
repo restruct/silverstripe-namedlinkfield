@@ -35,6 +35,16 @@ class NamedLinkModeField extends DropdownField
         return $this;
     }
 
+    /**
+     * Still a "dropdown" in the markup: the admin applies its chosen widget to ".field.dropdown select", and
+     * FormField::Type() would otherwise derive "namedlinkmode" from this class name.
+     */
+    #[Override]
+    public function Type()
+    {
+        return 'dropdown';
+    }
+
     #[Override]
     public function setSubmittedValue($value, $data = null)
     {
