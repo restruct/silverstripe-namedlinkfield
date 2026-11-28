@@ -131,6 +131,17 @@ class NamedLinkFormFieldAllowedTypesTest extends SapphireTest
         $this->assertSame('URL', $field->getLinkmodeField()->getValue());
     }
 
+    public function testTheTypeDropdownStillRendersAsADropdown()
+    {
+        # The admin turns ".field.dropdown select" into its chosen widget, and the browser tests and
+        # editors drive the type through that widget: the subclass must keep the dropdown's type class
+        $field = NamedLinkFormField::create('Link');
+        $this->formWith($field);
+        $this->assertSame('dropdown', $field->getLinkmodeField()->Type());
+        $html = (string) $field->getLinkmodeField()->Field();
+        $this->assertMatchesRegularExpression('/<select[^>]+class="dropdown\b/', $html);
+    }
+
     // --------------------------------------------------------------- validation
 
     public function testASubmittedTypeThatIsNotAllowedIsRejected()
