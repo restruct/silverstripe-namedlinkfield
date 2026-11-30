@@ -21,5 +21,10 @@ class NlBAdmin extends ModelAdmin
             'dataClass' => NlBRecord::class,
             'title' => 'Records',
         ],
+        # A link field without a title input and with two types (the layout spec)
+        'targets' => [
+            'dataClass' => NlBTargetRecord::class,
+            'title' => 'Targets',
+        ],
     ];
 }

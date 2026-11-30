@@ -35,6 +35,17 @@ class NlBRecord extends DataObject
         'Title' => 'Title',
     ];
 
+    public function getCMSFields()
+    {
+        $fields = parent::getCMSFields();
+        # A description under the field: the layout spec aligns the field's parts with it
+        $link = $fields->fieldByName('Root.Main.Link');
+        if ($link) {
+            $link->setDescription('Where the button goes: a page of this site, a file, a URL, an email address or a shortcode.');
+        }
+        return $fields;
+    }
+
     /** The page whose Content carries the anchors the anchor dropdown must offer. */
     public const ANCHOR_PAGE_TITLE = 'NlB anchor page';
 
