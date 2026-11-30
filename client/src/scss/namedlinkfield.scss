@@ -2,11 +2,6 @@
 
   .namedlink-row:first-child {
     margin-bottom: 6px;
-    // Title and type side by side: the title gives way so the type dropdown keeps the width its options
-    // need, and the type moves under the title when the row is too narrow for both
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
   }
 
   .fieldgroupField {
@@ -36,12 +31,13 @@
     }
 
     &.LinkFormFieldLinkmode {
-      // As wide as its label and its longest option need, at least 30% of the row. A fixed 30% cut the
-      // selected option off and wrapped a longer label ("Verwijst naar") onto two lines
+      // As wide as its label and its longest option need, at least 30% of the row (next to the 70% title,
+      // as before; when it needs more, it moves under the title). A fixed 30% cut the selected option off
+      // and wrapped a longer label ("Verwijst naar") onto two lines
       // width: 30%;
       width: auto;
       min-width: 30%;
-      flex: 0 0 auto;
+      max-width: 100%;
       padding-left: 0;
       //.chosen-container {
       //  margin-left: 5px;
@@ -67,13 +63,6 @@
         flex: 1 1 auto;
         min-width: 16em;
       }
-    }
-
-    &.LinkFormFieldTitle {
-      // Takes what the type dropdown next to it leaves (see .namedlink-row:first-child), at least 40% of the
-      // row; only below that does the type move under it
-      flex: 1 1 0;
-      min-width: 40%;
     }
 
     &.LinkFormFieldPageID, &.LinkFormFieldPageAnchor {
