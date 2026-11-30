@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## 3.1.2 (2026-11-30)
+
 ### Fixed
 
 - The link type dropdown is as wide as its label and its selected option need (at least 30% of the row), and
