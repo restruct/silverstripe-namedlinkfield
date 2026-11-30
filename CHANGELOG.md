@@ -4,7 +4,7 @@
 
 ### Fixed
 
-- The link type dropdown is as wide as its label and its longest option need (at least 30% of the row), and
+- The link type dropdown is as wide as its label and its selected option need (at least 30% of the row), and
   its label stays on one line. A fixed 30% cut the selected option off ("Een pagina va...") and wrapped a
   longer label onto two lines once the type was alone on its row, as in a field with fewer types. Next to
   the title (70%) it stays at 30% while that is enough; when it needs more it moves under the title. Styles only

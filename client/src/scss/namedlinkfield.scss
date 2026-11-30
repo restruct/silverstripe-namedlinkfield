@@ -58,10 +58,11 @@
       }
 
       // The admin turns the select into a chosen widget sized width:100% (inline): as a flex item it takes
-      // the room the label leaves, but never less than the longest option label (en and nl) needs
+      // the room the label leaves. Its content (the selected option) sizes the wrapper, so the selected
+      // option shows in full; the 8em minimum keeps a short one from making it a sliver
       select, .chosen-container {
         flex: 1 1 auto;
-        min-width: 16em;
+        min-width: 8em;
       }
     }
 
