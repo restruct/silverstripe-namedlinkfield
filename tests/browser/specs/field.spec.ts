@@ -40,7 +40,10 @@ test.describe('Rendering', () => {
         // holder class) put Title and Type side by side and space the two rows.
         await expect(linkField(page).locator('.namedlink-row')).toHaveCount(2);
         await expect(linkField(page).locator('.namedlink-row').first()).toHaveCSS('margin-bottom', '6px');
-        await expect(linkField(page).locator('.LinkFormFieldTitle')).toHaveCSS('display', 'inline-block');
+        // Product owner's decision, 2026-11-30: the rows are flex rows, so Title (a flex item) computes to
+        // display "block"; the stylesheet's mark is now the row's own display
+        // await expect(linkField(page).locator('.LinkFormFieldTitle')).toHaveCSS('display', 'inline-block');
+        await expect(linkField(page).locator('.namedlink-row').first()).toHaveCSS('display', 'flex');
     });
 
     const seeded = [
