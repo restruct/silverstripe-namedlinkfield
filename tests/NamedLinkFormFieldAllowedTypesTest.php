@@ -3,6 +3,7 @@
 namespace Restruct\NamedLink\Tests;
 
 use InvalidArgumentException;
+use Restruct\NamedLink\Tests\Stub\SubclassedLinkFormField;
 use Restruct\NamedLink\Tests\Stub\TestObject;
 use Restruct\SilverStripe\Forms\NamedLinkFormField;
 use SilverStripe\Dev\SapphireTest;
@@ -140,6 +141,17 @@ class NamedLinkFormFieldAllowedTypesTest extends SapphireTest
         $this->assertSame('dropdown', $field->getLinkmodeField()->Type());
         $html = (string) $field->getLinkmodeField()->Field();
         $this->assertMatchesRegularExpression('/<select[^>]+class="dropdown\b/', $html);
+    }
+
+    public function testASubclassKeepsTheLayoutClass()
+    {
+        # The stylesheet lays the inputs out under ".namedlinkform", the type class FormField::Type() derives
+        # from the class name. A subclass would get its own ("subclassedlinkform") and lose every width, so
+        # the page tree shrank to its content
+        $this->assertSame('namedlinkform', NamedLinkFormField::create('Link')->Type());
+        $field = SubclassedLinkFormField::create('Link');
+        $this->assertSame('namedlinkform', $field->Type());
+        $this->assertContains('namedlinkform', explode(' ', $field->extraClass()));
     }
 
     // --------------------------------------------------------------- validation
