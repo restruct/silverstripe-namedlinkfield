@@ -2,6 +2,11 @@
 
   .namedlink-row:first-child {
     margin-bottom: 6px;
+    // Title and type side by side: the title gives way so the type dropdown keeps the width its options
+    // need, and the type moves under the title when the row is too narrow for both
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
   }
 
   .fieldgroupField {
@@ -31,10 +36,44 @@
     }
 
     &.LinkFormFieldLinkmode {
-      width: 30%;
+      // As wide as its label and its longest option need, at least 30% of the row. A fixed 30% cut the
+      // selected option off and wrapped a longer label ("Verwijst naar") onto two lines
+      // width: 30%;
+      width: auto;
+      min-width: 30%;
+      flex: 0 0 auto;
+      padding-left: 0;
       //.chosen-container {
       //  margin-left: 5px;
       //}
+
+      // The label and the dropdown on one line: the field holder of the page editor (.fieldholder-small)
+      // and of React forms (.field)
+      > .fieldholder-small, > .field {
+        display: flex;
+        align-items: center;
+      }
+
+      label {
+        flex: 0 0 auto;
+        width: auto;
+        margin-left: 0;
+        white-space: nowrap;
+      }
+
+      // The admin turns the select into a chosen widget sized width:100% (inline): as a flex item it takes
+      // the room the label leaves, but never less than the longest option label (en and nl) needs
+      select, .chosen-container {
+        flex: 1 1 auto;
+        min-width: 16em;
+      }
+    }
+
+    &.LinkFormFieldTitle {
+      // Takes what the type dropdown next to it leaves (see .namedlink-row:first-child), at least 40% of the
+      // row; only below that does the type move under it
+      flex: 1 1 0;
+      min-width: 40%;
     }
 
     &.LinkFormFieldPageID, &.LinkFormFieldPageAnchor {

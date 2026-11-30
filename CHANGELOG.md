@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The link type dropdown is as wide as its label and its longest option need (at least 30% of the row), and
+  its label stays on one line. A fixed 30% cut the selected option off ("Een pagina va...") and wrapped a
+  longer label onto two lines once the type was alone on its row, as in a field with fewer types. The title
+  next to it takes the rest of the row (at least 40%); below that the type moves under it. Styles only
+  (`client/src/scss/namedlinkfield.scss`, rebuilt into `client/dist`), for the page editor and React forms.
+
 ## 3.1.1 (2026-11-30)
 
 ### Fixed
