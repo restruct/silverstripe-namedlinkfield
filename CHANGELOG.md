@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## 3.1.1 (2026-11-30)
+
 ### Fixed
 
 - A subclass of `NamedLinkFormField` keeps the field's layout: its page tree was as narrow as its content
