@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## 3.1.3 (2026-11-30)
+
 ### Fixed
 
 - The field's parts sit in two rows, each edge to edge with the field's description (product owner's review,
