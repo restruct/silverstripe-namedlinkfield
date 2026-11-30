@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The field's parts sit in two rows, each edge to edge with the field's description (product owner's review,
+  2026-11-30): the title and the type (the type as wide as its label and selected option; alone, as in a field
+  without a title input, it fills the row), then the chosen target filling the row (page tree and anchor 3:2).
+  Every sub-label stays on one line in front of its control. In a field without a title input and with two
+  types (a canonical page/URL picker) the type label wrapped, the dropdown was cut off and the page tree sat
+  left of and wider than it. Same at a 1200 and a 1650 px window. Styles only (`client/src/scss/namedlinkfield.scss`,
+  rebuilt into `client/dist`), for the server-rendered field; React forms keep their layout.
+
 ## 3.1.2 (2026-11-30)
 
 ### Fixed

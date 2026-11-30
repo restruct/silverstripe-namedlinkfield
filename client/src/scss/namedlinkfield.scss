@@ -93,6 +93,68 @@
   }
 }
 
+// The server-rendered field (templates/NamedLinkFormField.ss, and a subclass's template that uses its
+// classes, e.g. a canonical page/URL picker): its parts in two rows, each edge to edge with the field's
+// description (product owner's review, 2026-11-30). Row one: the title, then the type, sized to its label
+// and selected option (alone, as without a title input, the type fills the row). Row two: the chosen
+// target, filling the row (page tree and anchor 3:2). Each part's label stays on one line in front of its
+// control. Inline-blocks at percentage widths wrapped the type under the title, or left it narrower than
+// the target row under it, depending on the window width and the labels' language.
+// Overrides the widths above for these rows only; the React form's rows (NamedLinkFormField.js) keep them.
+.namedlinkform .namedlink-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 12px;
+
+  > .fieldgroupField {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    margin-left: 0;
+    padding-left: 0;
+
+    // The part's holder (.field in SS5/6, .fieldholder-small before): label and control on one line
+    > .field, > .fieldholder-small {
+      display: flex;
+      align-items: center;
+    }
+
+    > .field > label, > .fieldholder-small > label {
+      flex: 0 0 auto;
+      width: auto;
+      margin: 0 6px 0 0;
+      padding: 0;
+      white-space: nowrap;
+    }
+
+    // The control (input, chosen widget, page or file tree) takes the rest of the part
+    > .field > :not(label), > .fieldholder-small > :not(label) {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+
+  // Next to the title, the type is as wide as its label and selected option need; a short option keeps
+  // the dropdown from becoming a sliver
+  > .LinkFormFieldTitle + .LinkFormFieldLinkmode {
+    flex: 0 0 auto;
+
+    .chosen-container {
+      min-width: 8em;
+    }
+  }
+
+  > .LinkFormFieldPageID {
+    flex: 3 1 0;
+  }
+
+  > .LinkFormFieldPageAnchor {
+    flex: 2 1 0;
+  }
+}
+
 .element-editor-editform {
   .namedlinkform {
     .namedlink-row {
@@ -138,6 +200,13 @@
     &.LinkFormFieldPageAnchor {
       padding-left: 10px;
     }
+  }
+
+  // The two rows above lay labels out in line, in front of their control: not absolutely positioned into
+  // the padding the parts no longer have
+  .namedlinkform .namedlink-row > .fieldgroupField > .field > label {
+    position: static !important;
+    margin-left: 0 !important;
   }
 
   // couldn't get the last textanchor label to display nicely -- hiding altogether for lack of time to fix this...
