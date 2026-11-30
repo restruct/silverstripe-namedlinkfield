@@ -457,6 +457,17 @@ class NamedLinkFormField extends FieldGroup
     }
 
     /**
+     * Always "namedlinkform", also for a subclass: the holder (and the React schema's extraClass) carries this
+     * type class, and the stylesheet lays the inputs out under it. FormField::Type() derives it from the class
+     * name, so a subclass lost every width and the page tree shrank to its content.
+     */
+    #[Override]
+    public function Type()
+    {
+        return 'namedlinkform';
+    }
+
+    /**
      * @return string
      */
     #[Override]

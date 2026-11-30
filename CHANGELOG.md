@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- A subclass of `NamedLinkFormField` keeps the field's layout: its page tree was as narrow as its content
+  (a page title with its path wrapped onto two lines), as were the other inputs. `FormField::Type()` derives the
+  holder's type class from the class name, and the stylesheet lays the inputs out under `.namedlinkform`;
+  `Type()` now always returns `namedlinkform`, in the page editor and in React forms alike.
+
 ## 3.1.0 (2026-11-28)
 
 ### Added
