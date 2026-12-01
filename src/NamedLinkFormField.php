@@ -25,58 +25,14 @@ use SilverStripe\Core\Validation\ValidationResult;
  */
 class NamedLinkFormField extends FieldGroup
 {
-//    private static $url_handlers = [
-//        '$Action!/$ID' => '$Action',
-//    ];
-
-//    private static $allowed_actions = [
-////        'tree', // treedropdown (Page)
-////        'treefile', // treedropdown (File)
-//        'load' // dependentdropdown
-//    ];
-
 
     ////// REACT attempt (based on https://blog.jar.nz/posts/new-field-in-silverstripe)
 
     // custom since we don't have one specific data type
     protected $schemaDataType = FormField::SCHEMA_DATA_TYPE_CUSTOM;
 
-//    protected $schemaDataType = FormField::SCHEMA_DATA_TYPE_HTML;
-
     // name of the react component
     protected $schemaComponent = 'NamedLinkFormField';
-
-//    /**
-//     * Gets the defaults for $schemaState.
-//     * The keys defined here are immutable, meaning undefined keys passed to {@link setSchemaState()} are ignored.
-//     * Instead the `data` array should be used to pass around ad hoc data.
-//     * Includes validation data if the field is associated to a {@link Form},
-//     * and {@link Form->validate()} has been called.
-//     *
-//     * @return array $state = [
-//    'name' => $this->getName(),
-//    'id' => $this->ID(),
-//    'value' => $this->Value(),
-//    'message' => $this->getSchemaMessage(),
-//    'data' => [],
-//    ];
-//     */
-//    public function getSchemaStateDefaults()
-//    {
-//        $state = parent::getSchemaStateDefaults();
-//
-////        $state['fieldTitle'] = $this->fieldTitle->getSchemaState();
-////        $state['fieldLinkmode'] = $this->fieldLinkmode->getSchemaState();
-////        $state['fieldCustomURL'] = $this->fieldCustomURL->getSchemaState();
-////        $state['fieldShortcode'] = $this->fieldShortcode->getSchemaState();
-////        $state['fieldPageID'] = $this->fieldPageID->getSchemaState();
-////        $state['fieldPageAnchor'] = $this->fieldPageAnchor->getSchemaState();
-////        $state['fieldFileID'] = $this->fieldFileID->getSchemaState();
-//
-////        $state['fieldHTML'] = $this->Field()->Value;
-//
-//        return $state;
-//    }
 
     //////
 
@@ -144,7 +100,6 @@ class NamedLinkFormField extends FieldGroup
         $this->fieldPageAnchor = DependentDropdownField::create(
             $name . 'PageAnchor',
             'Text-anchor:',
-//            $getanchors
             fn($page_id) => NamedLinkCtrl::get_page_anchors($page_id)
         )
             ->setEmptyString('Page anchor: (none)')
@@ -157,14 +112,6 @@ class NamedLinkFormField extends FieldGroup
 
         $this->fieldTitle = new TextField($name . 'Title', 'Title: ', '', 300);
         # NamedLinkModeField is a DropdownField that reports the type loaded from the record (#70)
-        // $this->fieldLinkmode = DropdownField::create($name . 'Linkmode', 'Type: ',
-        //     [
-        //         'Page'      => 'Page',
-        //         'URL'       => 'URL',
-        //         'File'      => 'File',
-        //         'Email'     => 'Email',
-        //         'Shortcode' => 'Shortcode',
-        //     ]);
         $this->fieldLinkmode = NamedLinkModeField::create($name . 'Linkmode', 'Type: ', self::LINK_TYPES)
             ->setLinkFormField($this);
         $this->fieldLinkmode->addExtraClass('LinkmodePicker');
@@ -489,42 +436,5 @@ class NamedLinkFormField extends FieldGroup
 
         return $context->renderWith(FormField::class.'_holder');
     }
-
-//    /**
-//     * SaveInto checks if set-methods are available and use them instead of setting the values directly. saveInto
-//     * initiates a new LinkField class object to pass through the values to the setter method.
-//     */
-//    public function saveInto(DataObjectInterface $record)
-//    {
-//        return $this->namedLinkCompositeField->saveInto($record);
-//    }
-
-//    /**
-//     * Returns a readonly version of this field.
-//     */
-//    public function performReadonlyTransformation()
-//    {
-//        return new ReadonlyField($this->Name, $this->Title, $this->Value);
-//    }
-
-//    /**
-//     * @todo Implement removal of readonly state with $bool=false
-//     * @todo Set readonly state whenever field is recreated, e.g. in setAllowedCurrencies()
-//     */
-//    public function setReadonly($bool)
-//    {
-//        parent::setReadonly($bool);
-//
-//        if ( $bool ) {
-//            $this->fieldPageID = $this->fieldPageID->performReadonlyTransformation();
-//            $this->fieldPageAnchor = $this->fieldPageAnchor->performReadonlyTransformation();
-//            $this->fieldCustomURL = $this->fieldCustomURL->performReadonlyTransformation();
-//            $this->fieldShortcode = $this->fieldShortcode->performReadonlyTransformation();
-//            $this->fieldFileID = $this->fieldFileID->performReadonlyTransformation();
-//            $this->fieldTitle = $this->fieldTitle->performReadonlyTransformation();
-//            $this->fieldLinkmode = $this->fieldLinkmode->performReadonlyTransformation();
-//        }
-//    }
-
 }
 

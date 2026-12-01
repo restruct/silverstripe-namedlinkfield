@@ -70,7 +70,6 @@ class NamedLinkField extends DBComposite
      * @var array $composite_db
      */
     private static $composite_db = [
-        //'PageID' => 'Int',
         'PageID'     => 'Int(0)',
         'PageAnchor' => 'Text',
         'FileID'     => 'Int(0)',
@@ -106,7 +105,6 @@ class NamedLinkField extends DBComposite
     public function scaffoldFormField(?string $title = null, array $params = []): ?FormField
     {
         # Pass the title through (#53); without it the label always came from the field name.
-        // return NamedLinkFormField::create($this->name);
         return NamedLinkFormField::create($this->name, $title);
     }
 
@@ -206,7 +204,6 @@ class NamedLinkField extends DBComposite
 
                 # Raw on purpose (#52): the output context escapes it ($casting above, for
                 # templates). Escaping here as well rendered & as &amp;amp;.
-                // return Convert::raw2htmlatt($url);
                 return (string) $url;
 
             case "Shortcode":
@@ -225,12 +222,10 @@ class NamedLinkField extends DBComposite
                 }
 
                 # Raw, see the URL branch above (#52).
-                // return Convert::raw2htmlatt($url);
                 return $url;
 
             case 'Email' :
                 # Raw, see the URL branch above (#52). '' rather than null, as before.
-                // return Convert::raw2htmlatt($this->getEmail());
                 return (string) $this->getEmail();
 
             default : // File

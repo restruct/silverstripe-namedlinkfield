@@ -1,3 +1,4 @@
+// Kept as a reference: the PageID change rule below (#43) replaces this workaround, see its comment
 // jQuery.entwine("dependentdropdown", function ($) {
 // // jQuery.entwine('ss', ($) => {
 //
@@ -64,8 +65,6 @@
         var mode = $(this).find('.LinkFormFieldLinkmode select').val();
 
         // 0 or >0 = something set, "" = 'None/Custom'
-//		$('.LinkFormFieldCustomURL',this).css('display',
-//			( $('.LinkFormFieldPageID input',this).val()=="" ? 'block' : 'none') );
         // Custom URL
         $('.LinkFormFieldCustomURL',this).css('display',
             ( (mode=="URL" || mode=="Email") ? 'block' : 'none') );
@@ -95,19 +94,6 @@
 
             // Initial setup (The call() method calls a function with a given this value and arguments provided individually)
             showLinkInput.call($this);
-
-            // // Fix treedropdown links to be routed via the namedlinkformfield url handlers -> not necessary anymore since we're now extending FieldGroup
-            // $this.find('.TreeDropdownField').each(function(){
-            //     var treedata = $(this).data('schema');
-            //     if(treedata.data.urlTree) {
-            //         // treedata.data.urlTree = treedata.data.urlTree.replace('PageID', '');
-            //         if($(this).hasClass('filetree')) {
-            //             // treedata.data.urlTree = treedata.data.urlTree.replace('FileID', '');
-            //             treedata.data.urlTree = treedata.data.urlTree.replace('/tree', '/treefile');
-            //         }
-            //         $(this).data('schema', treedata);
-            //     }
-            // });
         }
     });
 

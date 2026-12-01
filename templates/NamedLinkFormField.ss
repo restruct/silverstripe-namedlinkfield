@@ -24,7 +24,6 @@
         </div>
         <div class="fieldgroupField LinkFormFieldPageAnchor">
             $fieldPageAnchor.SmallFieldHolder()
-    <%--        <label class="right">(&uarr; Anchor on page (optional))</label>--%>
         </div>
         <div class="fieldgroupField LinkFormFieldFileID">
             $fieldFileID.SmallFieldHolder()

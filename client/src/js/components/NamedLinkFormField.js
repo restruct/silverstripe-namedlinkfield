@@ -2,16 +2,10 @@ import React, { useEffect, useState } from 'react';
 import $ from 'jquery';
 
 import fieldHolder from 'components/FieldHolder/FieldHolder';
-// import SingleSelectField from 'components/SingleSelectField/SingleSelectField';
 
 import {
-//     DropdownItem,
-//     DropdownMenu,
-//     DropdownToggle,
     Label,
     Input,
-// //     InputGroup,
-// //     InputGroupButton
 } from 'reactstrap';
 
 const NamedLinkFormField = (props) => {
@@ -65,10 +59,6 @@ const NamedLinkFormField = (props) => {
     }, [linkmodeVal]);
 
     // For PageID, for some reason useEffect on pageIDField.props.value doesn't work (only called once/stays the same every call)
-    // useEffect(() => {
-    //     console.log(pageIDField.props.value)
-    //     updatePageIDVal(pageIDField.props.value);
-    // }, [pageIDField.props.value]);
     // Instead there seems to be a sort of onChange callback available in props, seems to be working...
     const handlePageIDupdate = (event, newPageID) => {
         let $dropdown = $(`#${pageAnchorField.props.id}`);
@@ -84,7 +74,6 @@ const NamedLinkFormField = (props) => {
             $.each(data, function (key, val) {
                 $dropdown.append($("<option />").val(key).text(val));
             });
-            // $dropdown.trigger("change");
         });
     }
     pageIDField.props.onChange = handlePageIDupdate;
@@ -104,35 +93,13 @@ const NamedLinkFormField = (props) => {
             )}
             <div class="namedlink-row">
                 <div className="fieldgroupField LinkFormFieldTitle">
-                    {/*<div className="form__fieldgroup-item field field--small text">*/}
-                    {/*    <Label for={titleField.props.id}>{titleField.props.title}</Label>*/}
-                    {/*    <Input type="text" id={titleField.props.id} name={titleField.props.name} value={titleField.props.value}*/}
-                    {/*        // onChange={(e) => setContent(e.target.value)}*/}
-                    {/*    />*/}
-                    {/*</div>*/}
                     {titleField}
                 </div>
                 <div class={`fieldgroupField LinkFormFieldLinkmode${hideLinkmode ? ' d-none' : ''}`} onChange={(e) => updateLinkmodeVal(e.target.value)}>
-                    {/*<div class="form__fieldgroup-item field field--small text">*/}
-                    {/*    <Label for={linkmodeField.props.id}>{linkmodeField.props.title}</Label>*/}
-                    {/*    <Input type="select" id={linkmodeField.props.id} name={linkmodeField.props.name} value={linkmodeField.props.value}*/}
-                    {/*           onChange={e => setLinkmode(e.target.value)} >*/}
-                    {/*        { linkmodeField.props.source.map((item, index) => {*/}
-                    {/*            const key = `${linkmodeField.props.name}-${item.value || `empty${index}`}`;*/}
-                    {/*            const description = item.description || null;*/}
-                    {/*            return (*/}
-                    {/*                <option key={key} value={item.value} disabled={item.disabled} title={description}>*/}
-                    {/*                    {item.title}*/}
-                    {/*                </option>*/}
-                    {/*            );*/}
-                    {/*        }) }*/}
-                    {/*    </Input>*/}
-                    {/*</div>*/}
                     {linkmodeField}
                 </div>
             </div>
             <div class="namedlink-row" className={linkmodeVal === 'Page' ? 'd-block' : 'd-none'}>
-                {/*<div class="fieldgroupField LinkFormFieldPageID">*/}
                 <div class="fieldgroupField LinkFormFieldPageID"
                      onChange={(e) => updatePageIDVal(e.target.value)}
                      onUpdate={handlePageIDupdate}

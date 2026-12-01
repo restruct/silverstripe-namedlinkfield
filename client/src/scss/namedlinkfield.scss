@@ -8,10 +8,6 @@
     margin-left: -2px;
     vertical-align: top;
 
-    //&:first-child, &:nth-child(2) {
-    //    margin-bottom: 6px;
-    //}
-
     &.LinkFormFieldTitle, &.LinkFormFieldLinkmode, &.LinkFormFieldPageAnchor {
       display: inline-block;
       width: 70%;
@@ -34,14 +30,10 @@
       // As wide as its label and its longest option need, at least 30% of the row (next to the 70% title,
       // as before; when it needs more, it moves under the title). A fixed 30% cut the selected option off
       // and wrapped a longer label ("Verwijst naar") onto two lines
-      // width: 30%;
       width: auto;
       min-width: 30%;
       max-width: 100%;
       padding-left: 0;
-      //.chosen-container {
-      //  margin-left: 5px;
-      //}
 
       // The label and the dropdown on one line: the field holder of the page editor (.fieldholder-small)
       // and of React forms (.field)
@@ -68,7 +60,6 @@
 
     &.LinkFormFieldPageID, &.LinkFormFieldPageAnchor {
       width: 60%;
-      //display: inline-block !important;
     }
 
     &.LinkFormFieldPageAnchor {
@@ -159,7 +150,6 @@
   .namedlinkform {
     .namedlink-row {
       margin-right: -8px;
-      //margin-left: -4px;
     }
 
     .field select {

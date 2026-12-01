@@ -4,8 +4,6 @@ import NamedLinkFormField from "./components/NamedLinkFormField";
 
 require('./legacy/LinkFormField.entwine.js');
 
-// export default () => { };
-
 window.document.addEventListener('DOMContentLoaded', () => {
 
     Injector.component.registerMany({
