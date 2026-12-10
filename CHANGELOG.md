@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **The CMS field's CSS and JS are built with Vite 8 instead of laravel-mix 6** (`build-assets.mjs`,
+  `yarn build`; see README "Building the front-end assets"), as on the 3.x line. Build tooling only: the
+  output keeps its names and paths (`client/dist/js/bundle.js`, `client/dist/css/namedlinkfield.css`),
+  the same admin globals stay external (jQuery, React, Injector, FieldHolder) and reactstrap stays
+  bundled, at the same version. What differs in the built files: `bundle.js` is a plain IIFE without the
+  webpack runtime and without Babel's ES5 helpers (12 KB instead of 14 KB), and the classnames licence
+  notice sits in the file instead of `bundle.js.LICENSE.txt`; the CSS has the same rules (only their
+  order in the file differs). Leaving mix clears every open advisory in the build
+  tooling (OSV on `yarn.lock`: 12 before, 0 after); none of it was installed with the module.
+- Removed with mix: `webpack.mix.js`, `.babelrc`, `client/dist/mix-manifest.json` (nothing reads it),
+  `bundle.js.LICENSE.txt`, and the committed `bundle.js.map` / `namedlinkfield.css.map` (no built file
+  pointed at them, and they described the webpack output). The unused devDependency `bootstrap-sass` is
+  gone.
+
 ## 2.1.7 (2026-11-17)
 
 ### Changed
