@@ -207,6 +207,23 @@ Browser tests (Playwright, against a real CMS) live in `tests/browser/` and run 
 fixtures; see [tests/browser/screenshots/README.md](tests/browser/screenshots/README.md) to
 regenerate them.
 
+### Building the front-end assets
+
+The built CSS and JS in `client/dist/` are committed, so installing the module needs no Node
+tooling. To change them, edit `client/src/` and rebuild with [Vite](https://vite.dev), from a
+checkout of the module (Node `^20.19` or `>=22.12`; the lockfile is `yarn.lock`):
+
+```bash
+yarn install
+yarn build    # minified, what gets committed
+yarn dev      # unminified, with inline source maps
+yarn watch    # as dev, rebuilding on every change
+```
+
+`build-assets.mjs` holds the build configuration. The output names (`client/dist/js/bundle.js`,
+`client/dist/css/namedlinkfield.css`) are fixed, because `_config/config.yml` loads them by path.
+Commit `client/src` and `client/dist` together, built with `yarn build`.
+
 ### Credits and license
 
 Started from the LinkField module by Simon Elvery and Left, Right Centre.
