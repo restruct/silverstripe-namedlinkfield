@@ -220,6 +220,15 @@ yarn dev      # unminified, with inline source maps
 yarn watch    # as dev, rebuilding on every change
 ```
 
+This build moved from Laravel Mix to Vite. The old commands and their replacements, run in the
+module root (Node `^20.19` or `>=22.12`, the range Vite 8 needs):
+
+| Was (mix) | Now (Vite) | What it does |
+|---|---|---|
+| `yarn prod` / `yarn production` | `yarn build` (`yarn production` still works) | production build into `client/dist` (minified, what gets committed) |
+| `yarn dev` / `yarn development` | `yarn dev` (`yarn development` still works) | development build (unminified, inline source maps) |
+| `yarn watch` | `yarn watch` | rebuild on change |
+
 `build-assets.mjs` holds the build configuration. The output names (`client/dist/js/bundle.js`,
 `client/dist/css/namedlinkfield.css`) are fixed, because `_config/config.yml` loads them by path.
 Commit `client/src` and `client/dist` together, built with `yarn build`.
