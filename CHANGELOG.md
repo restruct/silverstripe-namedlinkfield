@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## 2.1.8 (2026-12-10)
+
 ### Changed
 
 - **The CMS field's CSS and JS are built with Vite 8 instead of laravel-mix 6** (`build-assets.mjs`,
